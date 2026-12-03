@@ -1,0 +1,21 @@
+train: 3248/45267 rows with a log flag
+test: 376/4175 rows with a log flag
+One-step forest with logs (rows = actual, columns = predicted; attack, fault, normal)
+[[2181  260   18]
+ [ 825   88    7]
+ [ 145    9  642]]
+Recall: 88.69%, 9.57%, 80.65%
+Faults called attacks: 825/920
+
+Two-step forest with logs (rows = actual, columns = predicted; attack, fault, normal)
+[[2206  241   12]
+ [ 829   87    4]
+ [ 167    9  620]]
+Recall: 89.71%, 9.46%, 77.89%
+Faults called attacks: 829/920
+
+Held-out examples (first snapshot per true class and first mistake):
+set 13, record 493: gate=disturbance, predicted=attack, actual=attack
+set 13, record 4704: gate=disturbance, predicted=attack, actual=fault
+set 13, record 1: gate=normal, predicted=normal, actual=normal
+set 13, record 4: gate=disturbance, predicted=attack, actual=normal

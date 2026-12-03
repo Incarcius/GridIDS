@@ -1,0 +1,96 @@
+{
+  "classes": [
+    "attack",
+    "fault",
+    "normal"
+  ],
+  "validation_files": [
+    9,
+    10,
+    11,
+    12
+  ],
+  "validation_attack_templates": [
+    8,
+    15,
+    20,
+    26,
+    35,
+    40
+  ],
+  "folds": [
+    {
+      "held_out_faults": [
+        1,
+        4
+      ],
+      "training_rows": 20581,
+      "confusion": [
+        [
+          3146,
+          234,
+          16
+        ],
+        [
+          1136,
+          100,
+          17
+        ],
+        [
+          496,
+          5,
+          832
+        ]
+      ],
+      "fault_counts": {
+        "1": {
+          "snapshots": 439,
+          "passed_gate": 422,
+          "called_attack": 383
+        },
+        "4": {
+          "snapshots": 814,
+          "passed_gate": 814,
+          "called_attack": 753
+        }
+      }
+    },
+    {
+      "held_out_faults": [
+        3,
+        6
+      ],
+      "training_rows": 20128,
+      "confusion": [
+        [
+          3233,
+          145,
+          18
+        ],
+        [
+          1313,
+          64,
+          9
+        ],
+        [
+          499,
+          1,
+          833
+        ]
+      ],
+      "fault_counts": {
+        "3": {
+          "snapshots": 471,
+          "passed_gate": 462,
+          "called_attack": 445
+        },
+        "6": {
+          "snapshots": 915,
+          "passed_gate": 915,
+          "called_attack": 868
+        }
+      }
+    }
+  ],
+  "diagnosis_features": "magnitudes, logs, real and imaginary V*conj(I) for each relay and phase"
+}

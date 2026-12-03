@@ -1,0 +1,9 @@
+test_angles_reach_only_the_second_decision (test_protocol.ProtocolTests.test_angles_reach_only_the_second_decision) ... ok
+test_missing_test_readings_use_training_medians (test_protocol.ProtocolTests.test_missing_test_readings_use_training_medians) ... ok
+test_power_pairs_each_phase_and_ignores_shared_reference_rotation (test_protocol.ProtocolTests.test_power_pairs_each_phase_and_ignores_shared_reference_rotation) ... ok
+test_published_scenarios_and_file_boundaries (test_protocol.ProtocolTests.test_published_scenarios_and_file_boundaries) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.015s
+
+OK

@@ -1,0 +1,23 @@
+# Only reviewed project artifacts belong in version control.
+*
+!.gitignore
+!baseline.py
+!demo.py
+!README.md
+!RESULTS.md
+!requirements.txt
+!/results/
+!/results/benchmark.json
+!/results/forest.json
+!/results/location-check.json
+!/results/location-angles.json
+!/results/location-power.json
+!/tests/
+!/tests/test_protocol.py
+!/docs/
+!/docs/resume-handoff.md
+!/results/detector/
+!/results/detector/default.txt
+!/results/detector/review.txt
+!/results/verification/
+!/results/verification/unit-tests.txt

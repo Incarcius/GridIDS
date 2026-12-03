@@ -1,0 +1,95 @@
+{
+  "classes": [
+    "attack",
+    "fault",
+    "normal"
+  ],
+  "validation_files": [
+    9,
+    10,
+    11,
+    12
+  ],
+  "validation_attack_templates": [
+    8,
+    15,
+    20,
+    26,
+    35,
+    40
+  ],
+  "folds": [
+    {
+      "held_out_faults": [
+        1,
+        4
+      ],
+      "training_rows": 20581,
+      "confusion": [
+        [
+          3084,
+          296,
+          16
+        ],
+        [
+          1129,
+          107,
+          17
+        ],
+        [
+          487,
+          14,
+          832
+        ]
+      ],
+      "fault_counts": {
+        "1": {
+          "snapshots": 439,
+          "passed_gate": 422,
+          "called_attack": 374
+        },
+        "4": {
+          "snapshots": 814,
+          "passed_gate": 814,
+          "called_attack": 755
+        }
+      }
+    },
+    {
+      "held_out_faults": [
+        3,
+        6
+      ],
+      "training_rows": 20128,
+      "confusion": [
+        [
+          3200,
+          178,
+          18
+        ],
+        [
+          1272,
+          105,
+          9
+        ],
+        [
+          483,
+          17,
+          833
+        ]
+      ],
+      "fault_counts": {
+        "3": {
+          "snapshots": 471,
+          "passed_gate": 462,
+          "called_attack": 438
+        },
+        "6": {
+          "snapshots": 915,
+          "passed_gate": 915,
+          "called_attack": 834
+        }
+      }
+    }
+  ]
+}

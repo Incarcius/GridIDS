@@ -1,0 +1,121 @@
+{
+  "classes": [
+    "attack",
+    "fault",
+    "normal"
+  ],
+  "validation_files": [
+    9,
+    10,
+    11,
+    12
+  ],
+  "validation_attack_templates": [
+    8,
+    15,
+    20,
+    26,
+    35,
+    40
+  ],
+  "folds": [
+    {
+      "held_out_faults": [
+        1,
+        4
+      ],
+      "training_rows": 20581,
+      "confusion": [
+        [
+          3151,
+          229,
+          16
+        ],
+        [
+          1162,
+          74,
+          17
+        ],
+        [
+          448,
+          53,
+          832
+        ]
+      ],
+      "fault_counts": {
+        "1": {
+          "snapshots": 439,
+          "passed_gate": 422,
+          "called_attack": 383
+        },
+        "4": {
+          "snapshots": 814,
+          "passed_gate": 814,
+          "called_attack": 779
+        }
+      }
+    },
+    {
+      "held_out_faults": [
+        3,
+        6
+      ],
+      "training_rows": 20128,
+      "confusion": [
+        [
+          3101,
+          277,
+          18
+        ],
+        [
+          1309,
+          68,
+          9
+        ],
+        [
+          462,
+          38,
+          833
+        ]
+      ],
+      "fault_counts": {
+        "3": {
+          "snapshots": 471,
+          "passed_gate": 462,
+          "called_attack": 431
+        },
+        "6": {
+          "snapshots": 915,
+          "passed_gate": 915,
+          "called_attack": 878
+        }
+      }
+    }
+  ],
+  "diagnosis_angle_columns": [
+    "R1-PA1:VH",
+    "R1-PA2:VH",
+    "R1-PA3:VH",
+    "R1-PA4:IH",
+    "R1-PA5:IH",
+    "R1-PA6:IH",
+    "R2-PA1:VH",
+    "R2-PA2:VH",
+    "R2-PA3:VH",
+    "R2-PA4:IH",
+    "R2-PA5:IH",
+    "R2-PA6:IH",
+    "R3-PA1:VH",
+    "R3-PA2:VH",
+    "R3-PA3:VH",
+    "R3-PA4:IH",
+    "R3-PA5:IH",
+    "R3-PA6:IH",
+    "R4-PA1:VH",
+    "R4-PA2:VH",
+    "R4-PA3:VH",
+    "R4-PA4:IH",
+    "R4-PA5:IH",
+    "R4-PA6:IH"
+  ]
+}

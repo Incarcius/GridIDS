@@ -1,0 +1,7 @@
+train: 3248/45267 rows with a log flag
+test: 376/4175 rows with a log flag
+Rows: ['attack', 'fault', 'normal'] Columns: ['attack', 'fault', 'normal', 'review']
+[[2025  143   12  279]
+ [ 760   47    4  109]
+ [ 155    7  620   14]]
+Review queue: 402/4175 snapshots
