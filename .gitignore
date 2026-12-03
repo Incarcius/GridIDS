@@ -21,3 +21,4 @@
 !/results/detector/review.txt
 !/results/verification/
 !/results/verification/unit-tests.txt
+!/results/verification/manual-rerun.md
