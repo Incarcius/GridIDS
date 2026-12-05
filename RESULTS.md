@@ -25,7 +25,7 @@ Both runs used the same first decision, snapshot rows and training settings. All
 
 ## Ongoing prototype
 
-**Optional human review.** On the original held-out snapshots, a fixed 0.60 decision cutoff sent 402 of 4,175 snapshots (9.6%) to review: 279 attacks, 109 faults and 14 normal snapshots. Automatic attack calls on faults fell from 829 to 760 out of 920. Automatic detection of real attacks also fell from 2,206 to 2,025 out of 2,459. Of the 279 deferred attacks, the original detector had called 181 attacks and 98 faults. The test measures the queue size and automatic decisions only. An operator's accuracy and time per review are unknown.
+**Effect of the review threshold.** At a class-score cutoff of 0.60, the detector flagged 402 of 4,175 held-out snapshots (9.6%) for review. These included 279 attacks, 109 faults and 14 normal snapshots. Among 920 faults, automatic attack alerts fell from 829 to 760. Among 2,459 attacks, automatic detections also fell, from 2,206 to 2,025. Of the 279 deferred attacks, the original detector had labeled 181 as attacks and 98 as faults. The benchmark measured automated decisions and queue size. Operator accuracy and review time were outside its scope.
 
 | Actual snapshot | Called attack | Called fault | Called normal | Sent to review |
 |---|---:|---:|---:|---:|
@@ -83,7 +83,7 @@ The original comparison held out faults in the middle section of each line. Two 
 
 Percentages use all fault snapshots at each location. The repeated error across locations supports investigating the attack-versus-fault decision. These observations come from two lines on one testbed, with several snapshots potentially describing the same incident. Variation in these percentages cannot establish a causal effect of location. [Protocol](README.md) · [Full counts and confusion matrices](results/location-check.json)
 
-## CV wording
+## Summary of findings
 
 - Built a two-stage detector for attacks, line faults and normal operation using MSU/ORNL grid readings and device logs. On 4,175 held-out snapshots, traced 829 false attack alarms to the stage that classifies the cause of a disturbance.
 - Tested whether 24 additional phase-angle measurements reduced false alarms near the ends of two transmission lines. The added inputs produced 70 more false alarms across 2,639 fault snapshots, supporting the simpler default.

@@ -1,18 +1,17 @@
-# Attack vs Fault Discrimination for Power-Grid Intrusion Detection
+# GridIDS — distinguishing attacks from power-grid faults
 
-An offline detector reads one grid snapshot and returns normal, fault or suspected attack. The first decision uses voltages and currents to flag a disturbance. A second decision uses those readings plus device logs to classify its cause. The project includes simpler comparisons and checks how often the detector mistakes real line faults for attacks. [Results and CV wording](RESULTS.md)
+A grid disturbance can trigger an alarm whether its cause is a physical line fault or a cyberattack. GridIDS tests how reliably an offline detector can distinguish the two using voltage and current measurements plus device-log flags from the MSU/ORNL power-system dataset.
 
-## Project guide
+The detector works in two stages. The first flags a disturbance using voltage and current measurements. The second uses those measurements and device logs to distinguish a suspected attack from a physical line fault. The evaluation compares this design with a one-stage model and tests whether phase angles or derived power measurements reduce false alarms across fault locations.
 
-For a self-contained summary to share with a résumé writer, see the [project handoff](docs/resume-handoff.md). The [detector runs](results/detector/) show the ordinary benchmark and review mode. The [verification output](results/verification/unit-tests.txt) records the four dataset-free protocol tests.
+**What the benchmark shows.** On 4,175 held-out snapshots, the two-stage model detected 2,206 of 2,459 attack snapshots (89.7%). It also labeled 829 of 920 physical fault snapshots as attacks (90.1%). That error rate limits the model's value for deciding which alarms require a security response. These counts describe snapshots from a testbed. Several snapshots can belong to the same incident.
 
-| Path | Purpose |
-|---|---|
-| [demo.py](demo.py) | Run the two-step detector, score one snapshot, or evaluate review mode. |
-| [baseline.py](baseline.py) | Load and verify the dataset, assign labels, split scenarios and run the electrical-only comparisons. |
-| [results/](results/) | Reference counts from the electrical-only baselines and the fault-location checks. |
-| [RESULTS.md](RESULTS.md) | Measured results, limitations and CV wording. |
-| [tests/](tests/) | Fast checks for labels, held-out scenarios, file boundaries and training-only preprocessing. |
+| To explore | Start here |
+| --- | --- |
+| Inspect the predictions without installing anything | [Confusion matrices and example predictions](results/detector/default.txt) |
+| Understand the experiments and their limits | [Benchmark analysis](RESULTS.md) |
+| Follow a prediction through the code | [Two-stage detector](demo.py) and [data preparation and baselines](baseline.py) |
+| Check reproducibility | [Protocol tests](tests/) and [recorded clean-clone run](results/verification/manual-rerun.md) |
 
 ## Setup
 
@@ -33,6 +32,13 @@ After setting up the environment, run the checks from this directory with `.\.ve
 
 ## Reproduce the benchmark
 
+Start with the default detector and compare its output with the [recorded predictions](results/detector/default.txt).
+
+~~~powershell
+.\.venv\Scripts\python.exe demo.py $archive
+~~~
+
+
 **Power from paired readings.** Run `.\.venv\Scripts\python.exe demo.py $archive --check-locations --power` to evaluate a grid-specific alternative using the same 56 raw inputs as the angle experiment. For each phase at each relay, the program multiplies the voltage and current magnitudes and projects the result onto the cosine and sine of their angle difference. This gives two values related to active and reactive power. Their physical units depend on the source scaling. A common shift in the local voltage and current angle reference leaves both values unchanged. Only the second decision receives these 24 derived inputs. The same option works for single-snapshot classification. [Power-system equations](https://netlab.caltech.edu/assets/book/PSA/Low-PSA-v20260210.pdf#page=67) · [Validation report](results/location-power.json)
 
 **Phase-angle comparison.** From the configured environment, run the following commands with `$archive` pointing to the authors' multiclass archive. The second run adds the three voltage and three current angles from each of four relays to the attack-versus-fault decision. Both runs use the same disturbances, forests, seed, log flags, training-only preprocessing and location splits. Each angle enters as its original signed value. Near the ±180° wrap, numerically distant readings may be physically close. No alternate angle encoding or threshold was tuned.
@@ -42,15 +48,11 @@ After setting up the environment, run the checks from this directory with `.\.ve
 .\.venv\Scripts\python.exe demo.py $archive --check-locations --angles
 ```
 
-The two reports give a confusion matrix per round and counts for each fault location. For optional single-snapshot inference, add `--angles` and provide the additional keys listed under `diagnosis_angle_columns` in the [angle report](results/location-angles.json). The default snapshot format still takes 32 inputs. [Comparison and interpretation](RESULTS.md)
+The two reports give a confusion matrix per round and counts for each fault location. To score a single snapshot with phase angles, add `--angles` and provide the additional keys listed under `diagnosis_angle_columns` in the [angle report](results/location-angles.json). The default snapshot format still takes 32 inputs. [Comparison and interpretation](RESULTS.md)
 
 **Review mode.** Add `--review` to the demo or single-snapshot command to flag close attack-versus-fault decisions for human review. The first stage still decides which snapshots look disturbed. For those snapshots the second stage returns its usual label when its higher class score reaches 0.60. Below that threshold it returns `review`. This cutoff was chosen before running the review comparison. The score measures agreement within the classifier and has no verified interpretation as a probability of a real attack. Running the demo with this option prints the three true classes against all four possible outputs.
 
-**Run the offline two-step prototype** from this directory, using the existing Windows environment and checksum-verified archive. It trains a one-step comparison with identical inputs, prints both score tables and walks through real held-out records, including a mistake.
-
-```powershell
-.\.venv\Scripts\python.exe demo.py $archive
-```
+### Detector inputs and snapshot format
 
 Step one reads the 24 electrical measurements and decides between normal operation and a disturbance. Step two examines disturbances using those measurements plus four relay and four control-panel flags. Each forest uses the existing settings. Scenario and file identifiers serve only for evaluation. The eight log columns contain binary values on the evaluated partitions. Only 3,248/45,267 training and 376/4,175 test snapshots have any of those flags set. A zero means the released column is zero. The authors describe the log sources but do not document flag arrival times, so this is an offline demonstration. [Dataset documentation](https://ece.uah.edu/~thm0009/icsdatasets/PowerSystem_Dataset_README.pdf)
 
@@ -90,7 +92,7 @@ The 15 files contain 78,377 sampled rows. Across the archive all 37 documented m
 
 Train on sets 1–12. Reserve both mid-line fault templates (2 and 5) and every fourth attack template in ascending order (7, 11, 17, 21, 25, 29, 37) for testing. Evaluate these nine templates only in sets 13–15. Include marker 41 on both sides in disjoint sets so that normal recall can be measured. This tests normal operation on other files under the same template. There is no second normal template. Discard crossed combinations outside this design. The resulting sample has 45,267 training and 4,175 test rows, with 3,309 maintenance rows and 25,626 otherwise eligible rows unused.
 
-Each prediction uses one snapshot and 24 named physical measurements (three phase voltages and three phase currents from each of four relays). Marker, file ID and log fields are excluded from model inputs. Impute nonfinite measurements with training medians, compute training standard deviations, then assign the nearest class mean in standardized Euclidean distance with equal class weights. Each training row contributes equally within its class. Ties follow the report order of attack, fault, normal. All choices are fixed in the script.
+The electrical-only baselines use one snapshot and 24 named physical measurements (three phase voltages and three phase currents from each of four relays). These baselines exclude marker, file ID and log fields. Impute nonfinite measurements with training medians, compute training standard deviations, then assign the nearest class mean in standardized Euclidean distance with equal class weights. Each training row contributes equally within its class. Ties follow the report order of attack, fault, normal. All choices are fixed in the script.
 
 The random forest uses the same rows, columns and training medians. It uses 100 bootstrap trees, square-root feature subsampling, unrestricted depth, default class weighting, seed 42 and one worker (scikit-learn 1.7.2). Its hyperparameters were fixed before scoring the forest. The earlier centroid scores were already known. Treat this as a baseline comparison on one split.
 
